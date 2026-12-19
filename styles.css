@@ -1190,3 +1190,6 @@ h1 {
   .nav-btn { min-height: 44px; }
   .icon-btn, .theme-btn { min-height: 44px; min-width: 44px; }
 }
+
+/* Lock page scroll behind the open detail drawer */
+body.no-scroll { overflow: hidden; }

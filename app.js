@@ -390,6 +390,7 @@ function openDrawer(itemId) {
   const item = classified.find((i) => i.id === itemId);
   if (!item) return;
 
+  if (document.getElementById("detail-drawer").hidden) lastFocusedBeforeDrawer = document.activeElement;
   state.selectedItemId = itemId;
   document.getElementById("drawer-id").textContent = item.id;
   document.getElementById("drawer-title").textContent = item.title;
@@ -427,12 +428,42 @@ function openDrawer(itemId) {
 
   document.getElementById("drawer-backdrop").hidden = false;
   document.getElementById("detail-drawer").hidden = false;
+  document.body.classList.add("no-scroll");
+  document.getElementById("drawer-close").focus();
 }
 
+let lastFocusedBeforeDrawer = null;
+
 function closeDrawer() {
+  const itemId = state.selectedItemId;
   state.selectedItemId = null;
   document.getElementById("drawer-backdrop").hidden = true;
   document.getElementById("detail-drawer").hidden = true;
+  document.body.classList.remove("no-scroll");
+  // Return focus to the row that opened the drawer (rows re-render, so look it up by id).
+  const row = itemId && document.querySelector(`[data-item-id="${CSS.escape(itemId)}"]`);
+  const target = row || lastFocusedBeforeDrawer;
+  if (target && typeof target.focus === "function") target.focus();
+}
+
+/** Keep Tab focus inside the open drawer. */
+function trapDrawerFocus(e) {
+  const drawer = document.getElementById("detail-drawer");
+  if (drawer.hidden || e.key !== "Tab") return;
+  const focusable = drawer.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+  if (focusable.length === 0) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (!drawer.contains(document.activeElement)) {
+    e.preventDefault();
+    first.focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
 }
 
 function setMobileSidebarOpen(open) {
@@ -493,9 +524,10 @@ function bindEvents() {
   document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeDrawer();
+      if (!document.getElementById("detail-drawer").hidden) closeDrawer();
       setMobileSidebarOpen(false);
     }
+    trapDrawerFocus(e);
   });
 
   document.getElementById("search-input").addEventListener("input", (e) => {
