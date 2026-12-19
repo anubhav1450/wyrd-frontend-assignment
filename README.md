@@ -87,3 +87,13 @@ Across the 50 items and 5 clients:
 | **Hide Behind a Click** | `ID`, `Brand`, `Type`, full `Owner` role, exact `YYYY-MM-DD` due date | Moves secondary metadata into a click-to-open **Detail Drawer** (bottom sheet on mobile) so rows stay scannable without dropping any required data (especially `id` for identically titled jobs). |
 | **Wire Up & Extend** | Filters, Grouping Switch (`Urgency / Client / Owner`), State Switcher (`Normal / Empty / 5x`), Light & Dark Themes | Replaces dead `href="#"` links with real data filters, supports 0-item and 250-item (`5x`) states cleanly, and ensures full contrast in both light and dark modes. |
 | **Adapt for Mobile** | Responsive card layout + collapsible nav/filters | Replaces the fixed sidebar and `white-space: nowrap` 9-column table that break on phone viewports. |
+
+### What Was Built & Verified
+- **5-second attention layer:** Top 4 clickable KPI cards (**Needs action now**, **Due today**, **Client review**, **Active queue**) + worst-first **Client health** strip.
+- **Deterministic triage engine ([`triage.js`](triage.js)):** Scores and buckets active work (`action_now` → `today_urgent` → `client_review` → `in_progress` → `upcoming` → `done` collapsed), with switchable **Urgency / Client / Owner** grouping.
+- **Working filters & detail drawer ([`app.js`](app.js)):** Live search across title/ID/client/brand/owner, status/priority/owner dropdowns, clickable sidebar navigation (production phases, clients, team members), and a slide-over detail drawer (bottom sheet on mobile) showing full metadata (`ID`, `Brand`, `Work type`, exact `YYYY-MM-DD` date, and full owner names/roles from `data/people-and-clients.json`).
+- **3 explicit states:** Top segmented toggle (or `?state=empty` / `?state=overloaded`) switches cleanly between **Normal (50)**, **Empty (0)**, and **Overloaded (5× · 250)** with automatic collapse/pagination on large groups.
+- **Themes & responsiveness:** Warm-paper Light and warm-charcoal Dark themes (`localStorage` + `prefers-color-scheme`) verified on both desktop (`1280×800`) and mobile (`390×844`) with zero horizontal overflow.
+
+### AI Tools Note
+- Used an AI coding assistant (Antigravity) as a design and engineering partner: audited `data/work-items.json` and `data/people-and-clients.json`, drafted the 3 morning questions and triage scoring rules, implemented the vanilla ES module (`triage.js`, `index.html`, `styles.css`, `app.js`), and verified desktop/mobile layouts, dark mode, filters, and all 3 data states in a live browser.
