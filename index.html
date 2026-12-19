@@ -6,52 +6,149 @@
   <title>All work · Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-head">
+      <div class="brand">Workspace</div>
+      <button type="button" class="icon-btn sidebar-close" id="sidebar-close" aria-label="Close navigation">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
       <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+      <div id="phase-links"></div>
 
       <p class="nav-label">Clients</p>
       <div id="client-links"></div>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <p class="nav-label">Team</p>
+      <div id="owner-links"></div>
     </nav>
   </aside>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+  <div class="app-shell">
+    <header class="mobile-topbar">
+      <button type="button" class="icon-btn" id="menu-open" aria-label="Open navigation" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+      <span class="mobile-brand">Workspace · All work</span>
+      <button type="button" class="icon-btn" id="theme-toggle-mobile" aria-label="Toggle color theme">Theme</button>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+    <main class="main">
+      <header class="page-head">
+        <div class="page-head-copy">
+          <p class="eyebrow" id="eyebrow">Production · Morning triage</p>
+          <h1>All work</h1>
+          <p class="subtitle" id="subtitle">Loading studio schedule…</p>
+        </div>
+
+        <div class="page-controls" aria-label="Dataset state and display settings">
+          <div class="segmented" role="group" aria-label="Dataset state">
+            <button type="button" class="seg-btn is-active" data-state="normal">Normal (50)</button>
+            <button type="button" class="seg-btn" data-state="empty">Empty (0)</button>
+            <button type="button" class="seg-btn" data-state="overloaded">Overloaded (5×)</button>
+          </div>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch light or dark theme">
+            <span id="theme-icon" aria-hidden="true">◐</span>
+            <span id="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 5-Second Answer Layer: Q1 (Needs Action), Q2 (Due Today & Review), Q3 (Client Health) -->
+      <section class="triage-strip" id="triage-strip" aria-label="Morning triage summary"></section>
+
+      <section class="client-health" aria-label="Client health summary">
+        <div class="section-mini-head">
+          <span class="mini-label">Client health</span>
+          <span class="mini-hint">Click a client to filter</span>
+        </div>
+        <div class="client-pills" id="client-health-pills"></div>
+      </section>
+
+      <!-- Working Filters & Grouping Controls -->
+      <section class="toolbar" aria-label="Filters and grouping">
+        <div class="toolbar-row">
+          <label class="search-wrap">
+            <span class="sr-only">Search jobs</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search title, ID (WRD-128), client, brand, or owner…"
+              autocomplete="off"
+            >
+          </label>
+
+          <div class="filter-selects">
+            <select id="status-filter" class="select-input" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="blocked">Blocked</option>
+              <option value="client_review">Client review</option>
+              <option value="in_progress">In progress</option>
+              <option value="todo">To do</option>
+              <option value="done">Done</option>
+            </select>
+
+            <select id="priority-filter" class="select-input" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+
+            <select id="owner-filter" class="select-input" aria-label="Filter by owner">
+              <option value="all">All owners</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-meta">
+          <div class="group-switch" role="group" aria-label="Group jobs by">
+            <span class="mini-label">Group by</span>
+            <button type="button" class="pill-btn is-active" data-group="urgency">Urgency</button>
+            <button type="button" class="pill-btn" data-group="client">Client</button>
+            <button type="button" class="pill-btn" data-group="owner">Owner</button>
+          </div>
+
+          <div class="toolbar-actions">
+            <span class="results-count" id="results-count"></span>
+            <button type="button" class="text-btn" id="toggle-all-groups">Collapse all</button>
+            <button type="button" class="text-btn is-accent" id="reset-filters" hidden>Clear filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grouped Work Stream -->
+      <section id="work-groups" class="work-groups" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Progressive Disclosure Detail Drawer (Side Panel on Laptop, Bottom Sheet on Phone) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="detail-drawer"
+    id="detail-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-head">
+      <span class="drawer-id" id="drawer-id"></span>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close job details">✕</button>
+    </div>
+    <h2 class="drawer-title" id="drawer-title"></h2>
+    <div class="drawer-badges" id="drawer-badges"></div>
+    <dl class="drawer-meta" id="drawer-meta"></dl>
+    <div class="drawer-owners" id="drawer-owners"></div>
+  </aside>
 
   <script type="module" src="app.js"></script>
 </body>
