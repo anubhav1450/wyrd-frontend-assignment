@@ -102,6 +102,15 @@ function clearAllFilters() {
   render();
 }
 
+/** Sidebar entries (phase, client, owner) are mutually exclusive scopes: clear all three. */
+function resetSidebarScope() {
+  state.filters.phase = "all";
+  state.filters.client = "all";
+  state.filters.owner = "all";
+  const ownerSelect = document.getElementById("owner-filter");
+  if (ownerSelect) ownerSelect.value = "all";
+}
+
 function renderSidebar(classified) {
   const phaseCounts = {
     all: classified.length,
@@ -559,6 +568,8 @@ function bindEvents() {
     const clientPill = e.target.closest("[data-client-pill], [data-nav-client]");
     if (clientPill) {
       const client = clientPill.dataset.clientPill || clientPill.dataset.navClient;
+      // Sidebar items are single-select navigation: picking a client replaces any phase/owner scope.
+      if (clientPill.dataset.navClient) resetSidebarScope();
       state.filters.client = state.filters.client === client ? "all" : client;
       setMobileSidebarOpen(false);
       render();
@@ -567,7 +578,13 @@ function bindEvents() {
 
     const phaseBtn = e.target.closest("[data-nav-phase]");
     if (phaseBtn) {
-      state.filters.phase = phaseBtn.dataset.navPhase;
+      if (phaseBtn.dataset.navPhase === "all") {
+        // "All work" means everything: clear phase, client and owner scope too.
+        resetSidebarScope();
+      } else {
+        resetSidebarScope();
+        state.filters.phase = phaseBtn.dataset.navPhase;
+      }
       setMobileSidebarOpen(false);
       render();
       return;
@@ -576,7 +593,10 @@ function bindEvents() {
     const ownerBtn = e.target.closest("[data-nav-owner]");
     if (ownerBtn) {
       const init = ownerBtn.dataset.navOwner;
-      state.filters.owner = state.filters.owner === init ? "all" : init;
+      const wasActive = state.filters.owner === init;
+      resetSidebarScope();
+      state.filters.owner = wasActive ? "all" : init;
+      document.getElementById("owner-filter").value = state.filters.owner;
       setMobileSidebarOpen(false);
       render();
       return;
