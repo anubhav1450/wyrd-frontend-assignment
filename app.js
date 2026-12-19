@@ -130,9 +130,9 @@ function renderSidebar(classified) {
     .map((p) => {
       const active = state.filters.phase === p.key ? "is-active" : "";
       return `
-        <button type="button" class="nav-btn ${active}" data-nav-phase="${p.key}">
+        <button type="button" class="nav-btn ${active}" data-nav-phase="${p.key}" aria-pressed="${active ? "true" : "false"}">
           <span class="nav-btn-main">${escapeHtml(p.label)}</span>
-          <span class="nav-count">${phaseCounts[p.key]}</span>
+          <span class="nav-count" title="${phaseCounts[p.key]} jobs" aria-label="${phaseCounts[p.key]} jobs">${phaseCounts[p.key]}</span>
         </button>`;
     })
     .join("");
@@ -144,10 +144,10 @@ function renderSidebar(classified) {
       const dotClass = c.overdue > 0 ? "is-danger" : c.blocked > 0 ? "is-warning" : "";
       const badge =
         c.attention > 0
-          ? `<span class="nav-risk">${c.attention}</span>`
-          : `<span class="nav-count">${c.active}</span>`;
+          ? `<span class="nav-risk" title="${c.attention} late or blocked" aria-label="${c.attention} late or blocked"><span aria-hidden="true">⚠ </span>${c.attention}</span>`
+          : `<span class="nav-count" title="${c.active} active jobs" aria-label="${c.active} active jobs">${c.active}</span>`;
       return `
-        <button type="button" class="nav-btn ${active}" data-nav-client="${escapeHtml(c.name)}">
+        <button type="button" class="nav-btn ${active}" data-nav-client="${escapeHtml(c.name)}" aria-pressed="${active ? "true" : "false"}">
           <span class="nav-btn-main">
             <span class="dot ${dotClass}" aria-hidden="true"></span>
             <span>${escapeHtml(c.name)}</span>
@@ -162,9 +162,9 @@ function renderSidebar(classified) {
       const activeCount = classified.filter((i) => !i.isDone && i.owners.includes(person.initials)).length;
       const active = state.filters.owner === person.initials ? "is-active" : "";
       return `
-        <button type="button" class="nav-btn ${active}" data-nav-owner="${escapeHtml(person.initials)}">
+        <button type="button" class="nav-btn ${active}" data-nav-owner="${escapeHtml(person.initials)}" aria-pressed="${active ? "true" : "false"}">
           <span class="nav-btn-main">${escapeHtml(person.name)}</span>
-          <span class="nav-count">${activeCount}</span>
+          <span class="nav-count" title="${activeCount} active jobs" aria-label="${activeCount} active jobs">${activeCount}</span>
         </button>`;
     })
     .join("");
