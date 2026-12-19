@@ -128,7 +128,8 @@ function renderSidebar(classified) {
 
   document.getElementById("phase-links").innerHTML = phaseDefs
     .map((p) => {
-      const active = state.filters.phase === p.key ? "is-active" : "";
+      const isAllScope = state.filters.client === "all" && state.filters.owner === "all";
+      const active = state.filters.phase === p.key && (p.key !== "all" || isAllScope) ? "is-active" : "";
       return `
         <button type="button" class="nav-btn ${active}" data-nav-phase="${p.key}" aria-pressed="${active ? "true" : "false"}">
           <span class="nav-btn-main">${escapeHtml(p.label)}</span>
@@ -528,6 +529,12 @@ function bindEvents() {
       setMobileSidebarOpen(false);
     }
     trapDrawerFocus(e);
+  });
+
+  // Phones: filter dropdowns and grouping sit behind a "Filters" button so the job list stays in view.
+  document.getElementById("filters-toggle").addEventListener("click", (e) => {
+    const open = document.getElementById("toolbar").classList.toggle("is-filters-open");
+    e.currentTarget.setAttribute("aria-expanded", String(open));
   });
 
   document.getElementById("search-input").addEventListener("input", (e) => {

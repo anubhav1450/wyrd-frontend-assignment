@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
@@ -72,7 +72,7 @@
       </section>
 
       <!-- Working Filters & Grouping Controls -->
-      <section class="toolbar" aria-label="Filters and grouping">
+      <section class="toolbar" id="toolbar" aria-label="Filters and grouping">
         <div class="toolbar-row">
           <label class="search-wrap">
             <span class="sr-only">Search jobs</span>
@@ -80,12 +80,14 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="Search title, ID, client, or owner…"
+              placeholder="Search jobs, clients, people"
               autocomplete="off"
             >
           </label>
 
-          <div class="filter-selects">
+          <button type="button" class="filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="filter-selects">Filters</button>
+
+          <div class="filter-selects" id="filter-selects">
             <select id="status-filter" class="select-input" aria-label="Filter by status">
               <option value="all">All statuses</option>
               <option value="blocked">Blocked</option>
@@ -150,6 +152,6 @@
     <div class="drawer-owners" id="drawer-owners"></div>
   </aside>
 
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>

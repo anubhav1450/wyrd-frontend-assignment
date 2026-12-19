@@ -1193,3 +1193,47 @@ h1 {
 
 /* Lock page scroll behind the open detail drawer */
 body.no-scroll { overflow: hidden; }
+
+/* "Filters" button only exists on phones */
+.filters-toggle { display: none; }
+
+@media (max-width: 640px) {
+  .toolbar-row { flex-wrap: nowrap; }
+  .search-wrap { flex: 1 1 auto; min-width: 0; }
+
+  .filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .filters-toggle[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+
+  /* Dropdowns and grouping hidden until the Filters button is pressed */
+  .toolbar:not(.is-filters-open) .filter-selects,
+  .toolbar:not(.is-filters-open) .group-switch { display: none; }
+  .toolbar:not(.is-filters-open) .toolbar-meta { padding-top: 0; border-top: 0; }
+  .toolbar.is-filters-open .toolbar-row { flex-wrap: wrap; }
+  .toolbar.is-filters-open .filter-selects { flex: 1 1 100%; }
+
+  .search-input, .select-input { height: 40px; font-size: 14px; }
+
+  /* One line of metadata per job: status, priority, owners, due */
+  .work-row {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
+    padding: 10px 12px;
+  }
+  .work-row .row-primary { grid-column: 1 / -1; }
+  .work-row .owners-cell { justify-self: end; }
+  .row-title-line { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
