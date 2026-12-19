@@ -77,13 +77,13 @@ Across the 50 items, 5 clients, and 7 team members:
 
 1. **"What is broken or overdue right now?"** *(Immediate rescues & blockers)*
    - **Why:** Overdue (`10`) and `blocked` (`4`) jobs stall downstream shoots and deliveries. In the starting screen, `blocked` used the exact same amber diamond style as `in_progress` and `client_review`, hiding blockers in a 50-row flat table.
-   - **Answered in < 2s via:** The crimson **Needs action now (`13`)** KPI card + the expanded top group sorted worst-first (`WRD-128` at #1).
+   - **Answered at a glance via:** The crimson **Needs action now (`13`)** KPI card + the expanded top group sorted worst-first (`WRD-128` at #1).
 2. **"What must ship today (or is marked urgent)?"** *(Today's deadline commitment)*
    - **Why:** Once fires are surfaced, a producer must separate today's `5` deadlines and `urgent` work from next week's backlog before assigning morning priorities.
-   - **Answered in < 3s via:** The **Due today (`5`)** KPI card + the **Due today & urgent** group directly underneath urgent fires.
+   - **Answered at a glance via:** The **Due today (`5`)** KPI card + the **Due today & urgent** group directly underneath urgent fires.
 3. **"Where are we waiting on a client, and which account is slipping?"** *(External bottlenecks & client health)*
    - **Why:** Not all delays are internal—`8` jobs sit in `client_review` awaiting sign-off, and overdue/blocked work clusters heavily around specific accounts (*Sunrise Foods*, *Bloom Skincare*).
-   - **Answered in < 3s via:** The **Client review (`8`)** KPI card + **Waiting on client** group + the **Client health** strip ordered worst-first across all 5 clients.
+   - **Answered at a glance via:** The **Client review (`8`)** KPI card (clicking it filters to all `8` `client_review` items: `3` in **Waiting on client** plus `5` escalated into **Needs action now** / **Due today & urgent** because they are overdue, due today, or urgent) + the **Client health** strip ordered worst-first across all 5 clients.
 
 *(Supporting bandwidth check: **"Who is overloaded vs. available?"** is answered in one glance via live active counts next to each team member in the sidebar and the **Group by: Owner** switch.)*
 
@@ -106,4 +106,5 @@ Across the 50 items, 5 clients, and 7 team members:
 - **Themes & responsiveness:** Warm-paper Light and warm-charcoal Dark themes (`localStorage` + `prefers-color-scheme`) verified on both desktop (`1280×800`) and mobile (`390×844`) with zero horizontal overflow and a phone `Filters` toggle keeping urgent jobs above the fold.
 
 ### AI Tools Note
-- Used an AI coding assistant (Antigravity) as a design and engineering partner: audited `data/work-items.json` and `data/people-and-clients.json`, drafted the 3 morning questions and triage scoring rules, implemented the vanilla ES module (`triage.js`, `index.html`, `styles.css`, `app.js`), and verified desktop/mobile layouts, dark mode, filters, and all 3 data states in a live browser.
+- **Antigravity:** Used as a design and engineering partner to audit `data/work-items.json` and `data/people-and-clients.json`, frame the 3 morning questions and triage scoring rules, build the vanilla ES module (`triage.js`, `index.html`, `styles.css`, `app.js`), and verify desktop/mobile layouts, themes, filters, and all 3 data states in a live browser.
+- **Claude Code:** Used for design/code review and follow-up refinements across mutually exclusive sidebar scopes, `⚠` badge semantics, detail drawer focus trapping, and the phone `Filters` toggle (`5ccb577`–`537bbe3`).
