@@ -162,33 +162,34 @@ function renderSidebar(classified) {
 }
 
 function renderTriageStrip(summary) {
+  const isEmpty = summary.total === 0;
   const cards = [
     {
       key: "action_now",
       label: "Needs action now",
       value: summary.actionNow,
-      sub: `${summary.overdue} late · ${summary.blocked} blocked`,
+      sub: isEmpty ? "No items" : `${summary.overdue} late · ${summary.blocked} blocked`,
       tone: "tone-danger",
     },
     {
       key: "due_today",
       label: "Due today",
       value: summary.dueToday,
-      sub: `Due ${formatShortDate(state.today)}`,
+      sub: isEmpty ? "No items" : `Due ${formatShortDate(state.today)}`,
       tone: "tone-warning",
     },
     {
       key: "client_review",
       label: "Client review",
       value: summary.clientReview,
-      sub: "Waiting on client sign-off",
+      sub: isEmpty ? "No items" : "Waiting on client sign-off",
       tone: "tone-review",
     },
     {
       key: "active",
       label: "Active queue",
       value: summary.active,
-      sub: `${summary.done} done collapsed`,
+      sub: isEmpty ? "0 done" : `${summary.done} done collapsed`,
       tone: "tone-neutral",
     },
   ];
@@ -212,6 +213,16 @@ function renderTriageStrip(summary) {
 }
 
 function renderClientHealth(classified) {
+  const section = document.querySelector(".client-health");
+  const toolbar = document.querySelector(".toolbar");
+  if (classified.length === 0) {
+    section.hidden = true;
+    toolbar.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  toolbar.hidden = false;
+
   const clients = computeClientHealth(classified, state.clientsMeta);
   document.getElementById("client-health-pills").innerHTML = clients
     .map((c) => {
