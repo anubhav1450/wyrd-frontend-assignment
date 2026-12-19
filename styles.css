@@ -312,6 +312,10 @@ h1 {
   font-weight: 500;
 }
 
+.sidebar-head .sidebar-close {
+  display: none;
+}
+
 .theme-btn:hover, .icon-btn:hover {
   border-color: var(--rule-strong);
   background: var(--surface-raised);
@@ -1006,7 +1010,7 @@ h1 {
     transform: translateX(0);
   }
 
-  .sidebar-close {
+  .sidebar-head .sidebar-close {
     display: inline-flex;
   }
 
