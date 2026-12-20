@@ -16,13 +16,25 @@ Redesigned a production studio's **All work** screen (50 jobs across 5 clients) 
 
 ---
 
-## The 3 Questions Answered in < 5 Seconds
+## The 3 Questions (and why these three)
 
-1. **"What is broken or overdue right now?"** → Red **Needs action now (`13`)** KPI card + top expanded section sorted worst-first (`WRD-128` at #1).
-2. **"What must ship today (or is marked urgent)?"** → **Due today (`5`)** KPI card + **Due today & urgent** section directly beneath urgent fires.
-3. **"Where are we waiting on a client, and which account is slipping?"** → **Client review (`8`)** KPI card (shows all `8` items: `3` calm in **Waiting on client** + `5` escalated above because they're late or urgent) + worst-first **Client health** strip.
+Picture the producer at 10:00 AM. They don't want to "look at the data". They want to make three decisions before the first meeting: **what do I rescue, what do I ship, and who do I chase.** So each question below is really a decision, and each one has one place on the screen where the answer is already sitting.
 
-*(Supporting check: **Who is overloaded vs. free?** Live active counts next to each person in the sidebar **Team** list—from Sana Dutt's `12` down to Arjun Kale's `4`—plus **Group by: Owner**.)*
+**1. "What is on fire right now?"** *(decision: where do I step in first?)*
+- The red **Needs action now: 13** card is the first thing you see, and the list under it starts with the worst job: **WRD-128**, which is both 4 days late *and* blocked.
+- Product call: late and blocked work are counted as one group of **13 unique jobs**, not 10 + 4 = 14, because WRD-128 is in both. If I had added them, the screen would have told the producer a small lie in the first second.
+
+**2. "What has to go out today?"** *(decision: what can't slip?)*
+- The **Due today: 5** card, and a **Due today & urgent** group right under the fires.
+- Product call: "today" is its own group instead of a date column you have to scan, because a producer doesn't think "2026-11-20", they think "today".
+
+**3. "Who are we waiting on, and which client is slipping?"** *(decision: who do I chase?)*
+- The **Client review: 8** card. 3 of those are calmly waiting on the client. The other 5 are *also* late or urgent, so they are pulled up into the fire groups instead of hiding in a "waiting" list. Waiting on a client doesn't mean it isn't our problem.
+- Below the cards, a **Client health** strip sorts the 5 clients worst-first, so you see at once that Bloom Skincare and Sunrise Foods hold most of the trouble. Click a client and the list filters to it.
+
+**Bonus: "Who is overloaded?"** The sidebar shows live job counts per person, from Sana Dutt with 12 down to Arjun Kale with 4. That answers "who can take this fire?" without opening anything.
+
+**The idea underneath:** the original screen showed every job with the same weight, so the producer had to do the sorting in their head. This redesign does the sorting for them. Colour is saved only for danger, and everything else (brand, work type, exact date) sits one click away in a drawer, so nothing is deleted, only quieted.
 
 ---
 
