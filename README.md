@@ -87,8 +87,15 @@ flowchart LR
 
 ## What I removed, grouped, moved and hid
 
-| | What changed | Why, in plain words |
+| | What | Why |
 | :--- | :--- | :--- |
+| **Moved up** | 4 number cards + client strip | Answers the 3 questions before you read any row |
+| **Grouped** | 50 jobs into 6 groups | Trouble first, finished work folded away |
+| **Hid** | Brand, work type, full names, exact date (one click opens a drawer) | Rows stay short, nothing is lost |
+| **Kept** | Job ID on every row | Some jobs share the same title |
+| **Removed** | 2 dead sidebar links (Admin, Hiring) | They went nowhere |
+
+--- | :--- | :--- |
 | **Moved up** | Four number cards (on fire, due today, client review, active) and a client health strip now sit above the list. | The three morning questions get answered before you read a single row. Click a card or a client and the list filters. |
 | **Grouped** | The flat list of 50 became 6 groups: Needs action now, Due today and urgent, Waiting on client, In progress, Upcoming, Done. | Trouble comes first, and finished work is folded away. Big lists stay usable too: with 5x the data (250 jobs) each group shows 25 rows at a time. |
 | **Hid behind a click** | Brand, work type, full owner names and roles, exact date. | The row keeps only what you need to decide. Click a job and a side drawer shows the rest (on a phone it slides up from the bottom). Nothing is lost. |
