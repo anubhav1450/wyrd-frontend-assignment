@@ -91,7 +91,7 @@ Three product principles guided every choice in this redesign:
   * **Keep the studio's calm paper identity:** Instead of throwing away the warm-paper typography for generic SaaS cards, I kept the original aesthetic and reserved bright color strictly as an alarm signal (red = late, amber = blocked, blue = waiting on client).
   * **Hide noise, never lose facts:** Keep a compact `WRD-xxx` tag on each row so duplicate titles stay clear, and move secondary metadata (`Brand`, `Work type`, full `Owner` role, exact `YYYY-MM-DD` date) into a click-to-open Detail Drawer.
 * **How it works (`triage.js` + `app.js`):**
-  * Every item is scored deterministically from `due`, `status`, and `priority`, and bucketed into **Needs action now** → **Due today & urgent** → **Waiting on client** → **In progress** → **Upcoming** → **Done** (collapsed). One click switches to **Group by Client** or **Owner**.
+  * Combines a deterministic **weighted priority-queue / triage score** (`overdue days` + `blocked` + `due today` + `priority`, sinking `done`) with three classic UX principles: **pre-attentive visual cues** (calm paper rows vs. sharp red/amber alarms), **Eisenhower-style urgency bucketing** (**Needs action now** → **Due today & urgent** → **Waiting on client** → **In progress** → **Upcoming** → **Done** collapsed), and **progressive disclosure** (heavy metadata in the Detail Drawer). One click switches to **Group by Client** or **Owner**.
 
 ---
 
@@ -122,7 +122,12 @@ Three product principles guided every choice in this redesign:
 ---
 
 ### How I Used AI Tools
-I used AI tools as pair-programming partners while directing all product decisions, data checks, and final verification myself:
-* **My decisions & direction:** Defined the Studio Producer persona, audited the real JSON quirks (`blocked` styling missing, duplicate titles, `WRD-128` double-count risk, `client_review` escalation), chose to preserve the warm-paper visual system, and reviewed every screen on desktop and phone.
-* **Antigravity:** Helped analyze `data/work-items.json`, write the deterministic triage module (`triage.js`), build the redesigned layout (`index.html`, `styles.css`, `app.js`), fix the empty-state and mobile above-the-fold layout, and verify all 3 states and themes in a browser.
-* **Claude Code:** Conducted follow-up code/UX reviews and implemented refinements for mutually exclusive sidebar scopes, `⚠` badge semantics, `44px` touch targets, Detail Drawer focus trapping, and the phone `Filters` toggle (`5ccb577`–`537bbe3`).
+I did not just paste a prompt and ship whatever came out. Before writing any code, I sat down with the **3W1H framework** (*Who/When, What, Why, How*) and used **Antigravity** and **Claude** to research how real work trackers handle triage, priority queues, and multi-client visibility.
+
+After reading through those resources, auditing the actual JSON files (`work-items.json` and `people-and-clients.json`), and spotting the gaps in the starter table (invisible `blocked` status, duplicate job titles, unused people data, mixed `done` rows), I wrote out a clear **PRD / redesign plan**—locking down the 3 morning questions, the scoring rules, and what stays visible vs. what moves behind a click.
+
+From there, I executed step by step with both tools:
+* **Antigravity** helped turn that plan into working code (`triage.js`, `index.html`, `styles.css`, `app.js`), fix the empty-state and mobile above-the-fold layout, and test every state and theme in a live browser.
+* **Claude Code** acted as a second pair of eyes for UX and accessibility reviews—helping tighten mutually exclusive sidebar scopes, `⚠` risk badges, `44px` tap targets, Detail Drawer focus trapping, and the phone `Filters` toggle (`5ccb577`–`537bbe3`).
+
+Every product decision, tradeoff, and final check on laptop and phone was reviewed and signed off by me.
