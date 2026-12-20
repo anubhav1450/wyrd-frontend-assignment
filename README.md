@@ -12,10 +12,6 @@ Redesigned a production studio's **All work** screen (50 jobs across 5 clients) 
 | :---: | :---: |
 | <img src="docs/starting-screen.png" alt="Original screen" width="440"> | <img src="docs/after-desktop.png" alt="Redesigned screen" width="440"> |
 
-On a phone, the same sorting is the first thing you see:
-
-<img src="docs/after-phone.png" alt="Redesigned screen on a phone" width="260">
-
 **How to read the new screen (top to bottom):**
 1. **Four number cards.** Red = on fire, orange = due today, blue = waiting on a client, green = the rest.
 2. **Client health strip.** Five clients, worst first. Click one to filter.
@@ -23,36 +19,35 @@ On a phone, the same sorting is the first thing you see:
 
 ---
 
-## How a job decides where it goes
+## Product thinking
 
-Every job is checked top to bottom and lands in the **first** group that fits. No settings to configure.
+**The one idea: a morning screen is a triage desk, not a database.**
+A database shows every row with the same weight. A producer at 10 AM doesn't want that. They want the *exceptions first*, today's *commitments second*, and the *details only when they ask*.
+
+**Who is this for?** A studio producer, opening the screen at 10 AM to decide what the team does today across 5 clients.
+
+**What I found when I read the real data**
+- **Blocked work looked like normal work.** It had the same orange tag as everything else.
+- **9 finished jobs were mixed into the active list**, adding noise.
+- **One job was counted twice.** WRD-128 is both late and blocked, so the honest number of fires is **13**, not 14.
+- **Four jobs had the exact same title** ("YouTube thumbnails x3 for Halo Bridal"), so the job ID has to stay visible or they can't be told apart.
+- **Names were missing.** The people file wasn't used, so you only saw initials like RM or SD.
+
+**What I did about it**
+- **Sort, don't list.** Every job goes into one of five groups, worst first (see the picture below). Finished jobs are folded away.
+- **Colour only means danger.** I kept the studio's calm paper look. Red is late, amber is blocked, blue is waiting on a client. When everything else is quiet, the fires are the only thing your eye finds.
+- **Hide, never delete.** Brand, work type, full names and exact dates sit behind one click in a side drawer. Nothing is removed, it is just quieter.
+
+### How a job picks its group
+
+Each job is checked in this order and goes into the first group that fits:
 
 ```mermaid
-flowchart TD
-    A([A job]) --> B{Already done?}
-    B -- yes --> Z[Done<br/>collapsed, out of the way]
-    B -- no --> C{Blocked or past its due date?}
-    C -- yes --> D[Needs action now<br/>red, rescue first]
-    C -- no --> E{Due today or marked urgent?}
-    E -- yes --> F[Due today and urgent<br/>orange]
-    E -- no --> G{Waiting on the client?}
-    G -- yes --> H[Waiting on client<br/>blue]
-    G -- no --> I{In progress?}
-    I -- yes --> J[In progress]
-    I -- no --> K[Upcoming]
+flowchart LR
+    A["1. Blocked<br/>or late"] --> B["2. Due today<br/>or urgent"] --> C["3. Waiting<br/>on client"] --> D["4. In<br/>progress"] --> E["5. Upcoming"]
 ```
 
-The order is the product thinking: **a late job outranks an urgent one, and an urgent one outranks a job that is merely waiting.**
-
----
-
-## Product Thinking (3W1H & Core Idea)
-
-**A morning screen is a triage desk, not a database.** Databases treat every row equally—`Done` sits beside `Blocked`, and Row 1 gets the same weight as Row 50. At 10:00 AM, a producer wants **exceptions first, today's commitments second, and details only on click.**
-
-* **Who & When:** A Studio Producer triaging the day at 10:00 AM across 5 clients.
-* **What was broken in the real data (`today = 2026-11-20`):** `blocked` shared the exact same amber styling as `in_progress` and `client_review`; `people-and-clients.json` wasn't loaded; `9` finished (`done`) jobs cluttered active work; `WRD-128` was both 4 days late and blocked (`13` unique fires, not `10 + 4 = 14`); and duplicate titles (4 identical `"YouTube thumbnails x3 for Halo Bridal"` tasks) meant deleting `ID` would make jobs indistinguishable.
-* **Why & How (`triage.js` + `app.js`):** Kept Wyrd's calm warm-paper aesthetic and saved strong color strictly as an alarm (**pre-attentive cues**). Used a deterministic **weighted priority-queue score** (`overdue` + `blocked` + `due today` + `priority`, sinking `done`) and **Eisenhower-style urgency buckets** (**Needs action now** → **Due today & urgent** → **Waiting on client** → **In progress** → **Upcoming** → **Done** collapsed), with **progressive disclosure** in a Detail Drawer so nothing is dropped.
+Finished jobs skip the line and are folded into "Done". The order is the opinion: **a late job beats an urgent one, and an urgent one beats a job that is only waiting.**
 
 ---
 
