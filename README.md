@@ -95,22 +95,6 @@ flowchart LR
 | **Kept** | Job ID on every row | Some jobs share the same title |
 | **Removed** | 2 dead sidebar links (Admin, Hiring) | They went nowhere |
 
---- | :--- | :--- |
-| **Moved up** | Four number cards (on fire, due today, client review, active) and a client health strip now sit above the list. | The three morning questions get answered before you read a single row. Click a card or a client and the list filters. |
-| **Grouped** | The flat list of 50 became 6 groups: Needs action now, Due today and urgent, Waiting on client, In progress, Upcoming, Done. | Trouble comes first, and finished work is folded away. Big lists stay usable too: with 5x the data (250 jobs) each group shows 25 rows at a time. |
-| **Hid behind a click** | Brand, work type, full owner names and roles, exact date. | The row keeps only what you need to decide. Click a job and a side drawer shows the rest (on a phone it slides up from the bottom). Nothing is lost. |
-| **Kept on purpose** | The job ID (WRD-xxx) on every row. | Several jobs share the same title, so the ID is the only way to tell them apart. |
-| **Removed** | Two dead links in the sidebar ("Admin" and "Hiring") that went nowhere. | Links that do nothing waste attention. They are replaced by working Production, Clients and Team views, with a warning mark on clients and people who have trouble. |
-| **Handled the empty and heavy days** | Normal (50), Empty (0) and Overloaded (250) all work. | With zero jobs, the screen no longer says "All on track", which would be false. It just says there is nothing here. |
-| **Made phone-friendly** | Search stays visible, other filters sit behind a "Filters" button. | On a phone the first fire (WRD-128) shows up without scrolling. |
-
---- | :--- | :--- |
-| **Moved to top** | **4 KPI cards + Client health strip** | Answers Q1–Q3 in one glance; every card and client pill filters on click. |
-| **Grouped & reordered** | **6 collapsible urgency buckets** (`Done` collapsed) | Surfaces late/blocked work first, clears finished clutter, and paginates `250` (`5×`) items at 25/group. |
-| **Hidden behind a click** | `Brand`, `Work type`, full `Owner` names/roles, exact date | Lives in a `Tab`-trapped, `Escape`-accessible **Detail Drawer** (bottom sheet on phones); `WRD-xxx` stays visible on rows for duplicate titles. |
-| **Removed / replaced** | Dead `href="#"` and `Admin` / `Hiring` links | Replaced with real, mutually exclusive **Production / Clients / Team** scopes and `⚠` risk badges. |
-| **States & mobile** | **Normal (50) · Empty (0) · Overloaded (5×)** + phone `Filters` button | Hides client health & toolbar in `Empty (0)` instead of falsely saying *"All on track"*; keeps **Needs action now** and `WRD-128` above the fold on a `390px` phone. |
-
 ---
 
 ## How I Used AI Tools
