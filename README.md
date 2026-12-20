@@ -97,9 +97,15 @@ flowchart LR
 
 ---
 
-## How I Used AI Tools
+## How I used AI tools
 
-I did not copy-paste a prompt and ship it. Before writing code, I used the **3W1H framework** with **Antigravity** and **Claude** to research triage patterns, workflow queues, and multi-client dashboards. After reading those resources, auditing the JSON files, and spotting the gaps in the starter table, I wrote a clear **PRD / plan** (the 3 questions, scoring rules, and layout hierarchy), then executed iteratively: **Antigravity** helped build `triage.js` and the redesigned UI, fix the empty-state and mobile-fold issues, and verify all 3 states/themes in a live browser; **Claude Code** reviewed the live app and refined sidebar scope isolation, `⚠` badge labels, `44px` tap targets, drawer focus trapping, and the phone `Filters` button (`5ccb577`–`537bbe3`). Every product choice and final check was mine.
+I used two AI tools. The product decisions were mine.
+
+| Who | What they did |
+| :--- | :--- |
+| **Me** | Read the real data and found its problems (blocked looked normal, a job counted twice, duplicate titles). Chose the producer, the 3 questions and the idea that trouble comes first. Checked every screen on laptop and phone. |
+| **Antigravity** | Wrote the first version of the build: the sorting logic (`triage.js`), the page and styles, the three states and dark mode. |
+| **Claude Code** | Reviewed the live app and fixed what it found: sidebar views that clashed with each other, unlabeled warning badges, small tap targets, keyboard focus in the side drawer, and the phone filters (commits `5ccb577` to `537bbe3`). Also helped with this README. |
 
 ---
 
