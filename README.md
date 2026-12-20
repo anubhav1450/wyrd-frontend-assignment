@@ -67,6 +67,14 @@ You may add fields if your design needs them; say which and why.
 ### The Problem in Plain English
 Imagine opening a 50-row spreadsheet at 10:00 AM with your morning coffee. Every row looks the same: finished jobs sit mixed inside active work, `blocked` jobs share the exact same orange diamond as normal work, and `people-and-clients.json` isn't even loaded—so you only see initials like `RM` or `SD`. You cannot tell what is on fire without reading all 50 lines.
 
+### Product Ideology: A Morning Screen Is a Triage Desk, Not a Database
+Databases treat every row equally—`Done` looks like `Blocked`, and Row 1 gets the same space as Row 50. Humans at 10:00 AM don't think like databases. When you sit down to start work, your brain wants **exceptions first, commitments second, and details only when you ask for them.**
+
+Three product principles guided every choice in this redesign:
+1. **Calm by default, loud only for risk:** Instead of replacing the studio's warm-paper look with noisy SaaS widgets, I kept the calm editorial palette and reserved strong color strictly for danger (`red` = late, `amber` = blocked, `blue` = waiting on client). When everything is quiet except what's broken, your eyes find the fires in under a second.
+2. **Answer with shape first, words second:** You shouldn't have to read 50 sentences to know how the studio is doing. Top counts, worst-first client pills, and collapsible urgency buckets answer the big picture visually; secondary fields (`Brand`, `Work type`, full `Owner` role, exact `YYYY-MM-DD` date) stay one click away in a Detail Drawer so nothing is dropped.
+3. **Design for messy reality, not happy-path mockups:** Real data has duplicate job titles (so `WRD-xxx` IDs stay visible), overlapping states (`WRD-128` is both late and blocked, so we show `13` unique fires instead of `14`), empty days (`0` items shouldn't falsely say *"All on track"*), and overloaded days (`250` items need collapsed lower buckets and 25-row group limits).
+
 ---
 
 ### 3W1H: Product Thinking Behind the Redesign
