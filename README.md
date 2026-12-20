@@ -99,10 +99,17 @@ flowchart LR
 
 ## How I used AI tools
 
-I used two AI tools. The product decisions were mine.
+I didn't paste a prompt and ship the result. I started by thinking. I used the 3W1H framework: who will use this, when, what is wrong today, why it matters, and how I'd fix it.
 
-| Who | What they did |
-| :--- | :--- |
+**Antigravity** helped me with the research. Together we looked at how other work trackers handle triage, priority queues and multi-client views. After that I opened both JSON files myself and looked for what was wrong with the starter table: `blocked` looked like normal work, one job was counted twice (WRD-128), several jobs shared the same title, and finished jobs were mixed into the active list. From this I wrote a short plan: the 3 morning questions, the sorting rules, and what stays on the screen versus what moves behind a click. That plan is in commit `53b9021`.
+
+Then I built it step by step:
+- **Antigravity** turned the plan into code (`triage.js`, the page, the styles), built the three states and dark mode, and tested them in a browser.
+- **Claude Code** reviewed the live app and fixed what it found: sidebar views that clashed, unlabeled warning badges, small tap targets, keyboard focus in the side drawer, and the phone Filters button (commits `5ccb577` to `537bbe3`).
+
+Every product decision, and the final check on laptop and phone, was mine.
+
+--- | :--- |
 | **Me** | Read the real data and found its problems (blocked looked normal, a job counted twice, duplicate titles). Chose the producer, the 3 questions and the idea that trouble comes first. Checked every screen on laptop and phone. |
 | **Antigravity** | Wrote the first version of the build: the sorting logic (`triage.js`), the page and styles, the three states and dark mode. |
 | **Claude Code** | Reviewed the live app and fixed what it found: sidebar views that clashed with each other, unlabeled warning badges, small tap targets, keyboard focus in the side drawer, and the phone filters (commits `5ccb577` to `537bbe3`). Also helped with this README. |
