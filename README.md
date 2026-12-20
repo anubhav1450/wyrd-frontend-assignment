@@ -59,52 +59,62 @@ You may add fields if your design needs them; say which and why.
 
 ---
 
-## Design Notes (Part 1: What Matters at 10:00 AM)
+## My Solution (Part 1 Write-up)
 
-### Baseline Audit (`data/work-items.json` on `today = 2026-11-20`)
-Across the 50 items, 5 clients, and 7 team members:
-- **13 items need immediate attention** (10 overdue, 4 blocked, with `WRD-128` both 4 days overdue and blocked).
-- **5 active items are due today** (`WRD-119`, `WRD-126`, `WRD-139`, `WRD-142`, `WRD-143`).
-- **8 active items are in `client_review`** (waiting on client feedback/approval).
-- **9 items are already `done`**, sitting mixed inside the active list.
-- **Team load is uneven:** active assignments range from **12** (Sana Dutt) and **11** (Mihir Kapoor) down to **4** (Riya Menon and Arjun Kale).
-- **Client health is uneven:** **Bloom Skincare** has 3 overdue + 2 blocked items (`WRD-128` is 4d late & blocked) and **Sunrise Foods** has 4 overdue items (including urgent `WRD-104`), while **Kestrel Motors** has 0 overdue but 2 blocked items.
-- **Duplicate titles exist** (e.g. multiple `"YouTube thumbnails x3 for Halo Bridal"` and `"Colour grade pass for Bloom Glow hero film"`), so task `id` cannot be permanently discarded—it stays visible as a compact mono tag and inside the detail drawer.
+- **Live site:** https://anubhav1450.github.io/wyrd-frontend-assignment/
+- **Repository:** https://github.com/anubhav1450/wyrd-frontend-assignment
 
-### The 3 Questions a Studio Producer Opening This Screen at 10:00 AM Needs Answered in < 5 Seconds
+### The Problem in Plain English
+Imagine opening a 50-row spreadsheet at 10:00 AM with your morning coffee. Every row looks the same: finished jobs sit mixed inside active work, `blocked` jobs share the exact same orange diamond as normal work, and `people-and-clients.json` isn't even loaded—so you only see initials like `RM` or `SD`. You cannot tell what is on fire without reading all 50 lines.
 
-*Persona: **Studio Producer / Production Lead** triaging the day across 5 client accounts.*
+---
 
-1. **"What is broken or overdue right now?"** *(Immediate rescues & blockers)*
-   - **Why:** Overdue (`10`) and `blocked` (`4`) jobs stall downstream shoots and deliveries. In the starting screen, `blocked` used the exact same amber diamond style as `in_progress` and `client_review`, hiding blockers in a 50-row flat table.
-   - **Answered at a glance via:** The crimson **Needs action now (`13`)** KPI card + the expanded top group sorted worst-first (`WRD-128` at #1).
-2. **"What must ship today (or is marked urgent)?"** *(Today's deadline commitment)*
-   - **Why:** Once fires are surfaced, a producer must separate today's `5` deadlines and `urgent` work from next week's backlog before assigning morning priorities.
-   - **Answered at a glance via:** The **Due today (`5`)** KPI card + the **Due today & urgent** group directly underneath urgent fires.
-3. **"Where are we waiting on a client, and which account is slipping?"** *(External bottlenecks & client health)*
-   - **Why:** Not all delays are internal—`8` jobs sit in `client_review` awaiting sign-off, and overdue/blocked work clusters heavily around specific accounts (*Sunrise Foods*, *Bloom Skincare*).
-   - **Answered at a glance via:** The **Client review (`8`)** KPI card (clicking it filters to all `8` `client_review` items: `3` in **Waiting on client** plus `5` escalated into **Needs action now** / **Due today & urgent** because they are overdue, due today, or urgent) + the **Client health** strip ordered worst-first across all 5 clients.
+### 3W1H: Product Thinking Behind the Redesign
 
-*(Supporting bandwidth check: **"Who is overloaded vs. available?"** is answered in one glance via live active counts next to each team member in the sidebar and the **Group by: Owner** switch.)*
+* **Who & When:** A **Studio Producer** opening **All work** at **10:00 AM** to decide what the team needs to rescue, ship, or chase today across 5 clients.
+* **What I found in the real data (`today = 2026-11-20`):**
+  * **13 unique fires** (`10` overdue + `4` blocked—with `WRD-128` being *both* 4 days late and blocked, so naive addition would falsely say 14).
+  * **5 active jobs due today** (`WRD-119`, `WRD-126`, `WRD-139`, `WRD-142`, `WRD-143`) and **8 jobs in `client_review`**.
+  * **9 jobs already `done`** creating visual clutter inside the active list.
+  * **Duplicate job titles** (for example, 4 separate `"YouTube thumbnails x3 for Halo Bridal"` tasks), meaning deleting the `ID` column completely would make identical jobs impossible to tell apart.
+  * **Uneven client & team load:** *Bloom Skincare* and *Sunrise Foods* hold most of the late/blocked work, while active assignments range from **12** (Sana Dutt) and **11** (Mihir Kapoor) down to **4** (Riya Menon and Arjun Kale).
+* **Why I made these product calls (instead of building a generic dashboard):**
+  * **Urgency beats raw table order:** At 10:00 AM, a producer should never have to configure filters just to see what is late or blocked.
+  * **Keep the studio's calm paper identity:** Instead of throwing away the warm-paper typography for generic SaaS cards, I kept the original aesthetic and reserved bright color strictly as an alarm signal (red = late, amber = blocked, blue = waiting on client).
+  * **Hide noise, never lose facts:** Keep a compact `WRD-xxx` tag on each row so duplicate titles stay clear, and move secondary metadata (`Brand`, `Work type`, full `Owner` role, exact `YYYY-MM-DD` date) into a click-to-open Detail Drawer.
+* **How it works (`triage.js` + `app.js`):**
+  * Every item is scored deterministically from `due`, `status`, and `priority`, and bucketed into **Needs action now** → **Due today & urgent** → **Waiting on client** → **In progress** → **Upcoming** → **Done** (collapsed). One click switches to **Group by Client** or **Owner**.
 
-### Redesign Plan: What We Remove, Group, Move & Hide Behind a Click (and Why)
+---
 
-| Change | What | Why (Under-5-Second Goal) |
+### The 3 Questions Answered in Under 5 Seconds
+
+1. **"What is broken or overdue right now?"** *(What needs rescuing first?)*
+   * **Answered at a glance via:** The red **Needs action now (`13`)** KPI card and the top expanded group sorted worst-first (`WRD-128` sits at #1 because it is 4 days late and blocked).
+2. **"What has to ship today (or is marked urgent)?"** *(What is today's deadline commitment?)*
+   * **Answered at a glance via:** The **Due today (`5`)** KPI card and the **Due today & urgent** group directly underneath the fires.
+3. **"Where are we waiting on a client, and which account is slipping?"** *(Who needs chasing, and which client is at risk?)*
+   * **Answered at a glance via:** The **Client review (`8`)** KPI card (clicking it shows all 8 `client_review` items: `3` sitting calmly in **Waiting on client** plus `5` automatically escalated into the urgent sections above because they are late, due today, or urgent) alongside the **Client health** strip sorted worst-first across all 5 clients.
+
+*(Supporting check: **"Who is overloaded vs. free?"** is answered in one glance by the live active counts next to each person in the sidebar **Team** list and the **Group by: Owner** switch.)*
+
+---
+
+### What I Removed, Grouped, Moved & Hid (and Why)
+
+| Change | What Changed | Why (Tied to the 5-Second Rule) |
 | :--- | :--- | :--- |
-| **Add / Move to Top** | **Attention Summary Strip + Client Health Bar** | Surfaces live counts (`Needs action now`, `Due today`, `Client review`, `Active queue`) and worst-first per-client risk badges at the top; clicking any card or pill filters immediately. |
-| **Group & Reorder** | **Triage Buckets** (`Needs action now` → `Due today & urgent` → `Waiting on client` → `In progress` → `Upcoming` → `Done` collapsed) | Replaces flat JSON ordering with deterministic urgency sorting so late/blocked work always sits first and `done` items stop adding morning noise. |
-| **Hide Behind a Click** | `Brand`, `Type`, full `Owner` names & roles, exact `YYYY-MM-DD` due date | Moves secondary metadata into a keyboard-accessible **Detail Drawer** (bottom sheet on mobile) so rows stay scannable without dropping any required data (while keeping `WRD-xxx` ID visible for identically titled jobs). |
-| **Wire Up & Extend** | Filters, Grouping Switch (`Urgency / Client / Owner`), State Switcher (`Normal / Empty / 5x`), Light & Dark Themes | Replaces dead `href="#"` and `Admin`/`Hiring` links with mutually exclusive **Production / Clients / Team** scopes, supports 0-item and 250-item (`5x`) states cleanly, and ensures contrast in both light and dark modes. |
-| **Adapt for Mobile** | Responsive card layout + collapsible `Filters` toggle & nav drawer | Replaces the fixed sidebar and `white-space: nowrap` 9-column table so `Needs action now` and the first urgent job appear above the fold on a phone screen. |
+| **Moved to top** | **4 KPI cards + Client health strip** | Answers Q1, Q2, and Q3 in the first second without reading 50 rows; every card and client pill filters on click. |
+| **Grouped & reordered** | **6 collapsible urgency buckets** (`Done` collapsed by default) | Surfaces late/blocked work immediately, removes completed work noise, and keeps 250 items (`5×` state) manageable with 25-row group pagination. |
+| **Hidden behind a click** | `Brand`, `Work type`, full `Owner` names/roles, exact `YYYY-MM-DD` date | Lives inside a keyboard-accessible **Detail Drawer** (bottom sheet on phones, `Tab`-trapped, `Escape` restores focus) so rows stay clean without losing any data. |
+| **Removed / replaced** | Dead `href="#"` and `Admin` / `Hiring` links | Replaced with real, mutually exclusive **Production / Clients / Team** scopes using `data/people-and-clients.json`, complete with `⚠` risk badges. |
+| **Built for all states** | **Normal (50) · Empty (0) · Overloaded (5× · 250)** + Light/Dark themes | In `Empty (0)`, the client health bar and toolbar hide cleanly (instead of falsely saying "All on track") so the empty state sits right at the top. |
+| **Phone-first polish** | Responsive cards, `44px` tap targets, collapsible `Filters` button | Hiding dropdowns behind a phone `Filters` button brings **Needs action now** and the first urgent job (`WRD-128`) above the fold on a `390px` screen with zero horizontal overflow. |
 
-### What Was Built & Verified
-- **Live deployment:** https://anubhav1450.github.io/wyrd-frontend-assignment/
-- **5-second attention layer:** Top 4 clickable KPI cards (**Needs action now**, **Due today**, **Client review**, **Active queue**) + worst-first **Client health** strip.
-- **Deterministic triage engine ([`triage.js`](triage.js)):** Scores and buckets active work (`action_now` → `today_urgent` → `client_review` → `in_progress` → `upcoming` → `done` collapsed), with switchable **Urgency / Client / Owner** grouping.
-- **Working filters, accessibility & detail drawer ([`app.js`](app.js)):** Live search across title/ID/client/brand/owner, status/priority/owner dropdowns, mutually exclusive sidebar navigation with `⚠` risk badges and 44px touch targets, and a detail drawer with focus management, `Tab` trapping, scroll lock, and `Escape` focus restoration.
-- **3 explicit states:** Top segmented toggle (or `?state=empty` / `?state=overloaded`) switches cleanly between **Normal (50)**, **Empty (0)** (hiding client health/toolbar so the empty state sits cleanly at the top), and **Overloaded (5× · 250)** with automatic collapse/pagination on large groups.
-- **Themes & responsiveness:** Warm-paper Light and warm-charcoal Dark themes (`localStorage` + `prefers-color-scheme`) verified on both desktop (`1280×800`) and mobile (`390×844`) with zero horizontal overflow and a phone `Filters` toggle keeping urgent jobs above the fold.
+---
 
-### AI Tools Note
-- **Antigravity:** Used as a design and engineering partner to audit `data/work-items.json` and `data/people-and-clients.json`, frame the 3 morning questions and triage scoring rules, build the vanilla ES module (`triage.js`, `index.html`, `styles.css`, `app.js`), and verify desktop/mobile layouts, themes, filters, and all 3 data states in a live browser.
-- **Claude Code:** Used for design/code review and follow-up refinements across mutually exclusive sidebar scopes, `⚠` badge semantics, detail drawer focus trapping, and the phone `Filters` toggle (`5ccb577`–`537bbe3`).
+### How I Used AI Tools
+I used AI tools as pair-programming partners while directing all product decisions, data checks, and final verification myself:
+* **My decisions & direction:** Defined the Studio Producer persona, audited the real JSON quirks (`blocked` styling missing, duplicate titles, `WRD-128` double-count risk, `client_review` escalation), chose to preserve the warm-paper visual system, and reviewed every screen on desktop and phone.
+* **Antigravity:** Helped analyze `data/work-items.json`, write the deterministic triage module (`triage.js`), build the redesigned layout (`index.html`, `styles.css`, `app.js`), fix the empty-state and mobile above-the-fold layout, and verify all 3 states and themes in a browser.
+* **Claude Code:** Conducted follow-up code/UX reviews and implemented refinements for mutually exclusive sidebar scopes, `⚠` badge semantics, `44px` touch targets, Detail Drawer focus trapping, and the phone `Filters` toggle (`5ccb577`–`537bbe3`).
