@@ -109,11 +109,6 @@ Then I built it step by step:
 
 Every product decision, and the final check on laptop and phone, was mine.
 
---- | :--- |
-| **Me** | Read the real data and found its problems (blocked looked normal, a job counted twice, duplicate titles). Chose the producer, the 3 questions and the idea that trouble comes first. Checked every screen on laptop and phone. |
-| **Antigravity** | Wrote the first version of the build: the sorting logic (`triage.js`), the page and styles, the three states and dark mode. |
-| **Claude Code** | Reviewed the live app and fixed what it found: sidebar views that clashed with each other, unlabeled warning badges, small tap targets, keyboard focus in the side drawer, and the phone filters (commits `5ccb577` to `537bbe3`). Also helped with this README. |
-
 ---
 
 ## Run Locally
